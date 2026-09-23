@@ -1110,11 +1110,13 @@
     const answer = task.answer;
 
     const formatNumber = (value) => {
-      if (Number.isInteger(value)) return String(value);
-      return String(value)
-        .replace(/0+$/,'')
-        .replace(/\.$/,'');
-    };
+  if (Number.isInteger(value)) return String(value);
+
+  return String(value)
+    .replace(/0+$/, '')
+    .replace(/\.$/, '')
+    .replace('.', ',');
+};
 
     const radicandText = formatNumber(task.radicand);
 
